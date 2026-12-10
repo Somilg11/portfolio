@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { TransitionLink, usePageTransition } from "@/components/transitions/page-transition";
 import { createPortal } from "react-dom";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "framer-motion";
@@ -18,6 +19,7 @@ type Item =
 
 export function MenuBar() {
   const [open, setOpen] = useState<string | null>(null);
+  const { navigate } = usePageTransition();
   // Dropdowns are rendered fixed, not absolute, so the scrollable menu bar
   // can't clip them on narrow screens.
   const [menuLeft, setMenuLeft] = useState(0);
@@ -116,6 +118,7 @@ export function MenuBar() {
       bold: true,
       items: [
         { type: "item", label: "Show Desktop", shortcut: "⌘1", onSelect: () => { closeAll(); setOpen(null); } },
+        { type: "item", label: "Home", onSelect: () => { setOpen(null); navigate("/"); } },
         { type: "item", label: "Projects", shortcut: "⌘2", onSelect: () => openApp("projects") },
         { type: "item", label: "Experience", shortcut: "⌘3", onSelect: () => openApp("experience") },
         { type: "item", label: "Achievements", shortcut: "⌘4", onSelect: () => openApp("achievements") },
@@ -219,6 +222,13 @@ export function MenuBar() {
           <SiApple size={14} />
         </button>
 
+        <TransitionLink
+          href="/"
+          className="mx-1 shrink-0 rounded-[5px] bg-primary/15 px-2 py-[3px] text-[12px] font-medium leading-none text-primary transition-colors hover:bg-primary/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          Home
+        </TransitionLink>
+
         {menus.map((menu) => (
           <div key={menu.label} className={cn("relative", menu.hideOnMobile && "hidden sm:block")}>
             <button
@@ -297,7 +307,7 @@ export function MenuBar() {
         ))}
 
         {/* Right status cluster */}
-        <div className="ml-auto flex items-center gap-2.5 pr-1 text-foreground/70">
+        <div className="ml-auto flex shrink-0 items-center gap-1 pr-1 text-foreground/70 sm:gap-2.5">
           <AnimatePresence>
             {copied && (
               <motion.span
@@ -317,7 +327,7 @@ export function MenuBar() {
             aria-label={soundOn ? "Mute interface sounds" : "Enable interface sounds"}
             title={soundOn ? "Interface sounds: on" : "Interface sounds: off"}
             onClick={() => setSoundOn(!soundOn)}
-            className="rounded-[5px] p-1 transition-colors hover:bg-foreground/10"
+            className="hidden rounded-[5px] p-1 transition-colors hover:bg-foreground/10 sm:block"
           >
             {soundOn ? <Volume2 size={14} /> : <VolumeX size={14} />}
           </button>
@@ -338,7 +348,7 @@ export function MenuBar() {
           </button>
           <Command size={13} className="hidden sm:block" />
 
-          <span suppressHydrationWarning className="flex items-center gap-1.5 tabular-nums text-[12px] font-medium text-foreground/80">
+          <span suppressHydrationWarning className="hidden items-center gap-1.5 tabular-nums text-[12px] font-medium text-foreground/80 sm:flex">
             <span className="hidden md:inline">{clockDate}</span>
             <span>{clockTime}</span>
           </span>
@@ -364,7 +374,7 @@ function ThemeSwitch() {
       aria-label="Toggle appearance"
       title={`Appearance: ${theme ?? "system"}`}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="rounded-[5px] p-1 transition-colors hover:bg-foreground/10"
+      className="hidden rounded-[5px] p-1 transition-colors hover:bg-foreground/10 sm:block"
     >
       <motion.span
         key={isDark ? "dark" : "light"}

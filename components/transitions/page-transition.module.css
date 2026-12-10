@@ -1,0 +1,57 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: rgb(11 12 15 / .78);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  opacity: 0;
+  animation: enter .48s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+.glow {
+  position: absolute;
+  width: min(56vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(112 135 174 / .14), transparent 66%);
+  filter: blur(30px);
+  animation: glow-in 1.5s ease-out both;
+  pointer-events: none;
+}
+.loader {
+  position: relative;
+  display: flex;
+  gap: 3px;
+  padding: 7px 10px;
+  border-left: 2px solid rgb(206 215 229 / .6);
+  border-right: 2px solid rgb(206 215 229 / .6);
+  animation: content-in .55s cubic-bezier(.22, 1, .36, 1) both;
+}
+.pixel {
+  width: clamp(4px, 0.45vw, 7px);
+  height: 11px;
+  background: #d8e3f4;
+  opacity: .12;
+  animation: pixel-load 1.35s steps(1, end) infinite;
+}
+.leaving { animation: exit .65s cubic-bezier(.4, 0, .2, 1) forwards; pointer-events: none; }
+.leaving .loader { animation: content-out .6s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes enter {
+  from { opacity: 0; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+  to { opacity: 1; -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); }
+}
+@keyframes exit {
+  from { opacity: 1; -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); }
+  to { opacity: 0; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+}
+@keyframes content-in { from { opacity: 0; transform: translateY(8px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+@keyframes content-out { to { opacity: 0; transform: translateY(-6px) scale(1.04); filter: blur(6px); } }
+@keyframes glow-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes pixel-load { 0%, 100% { opacity: .12; } 15%, 60% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .screen, .screen *, .screen *::before, .screen *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .pixel { opacity: .8; }
+}

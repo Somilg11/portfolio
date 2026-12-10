@@ -105,7 +105,7 @@ export function WindowProvider({ posts, children }: { posts: Post[]; children: R
 
   const syncUrl = useCallback((id: WindowId | null) => {
     if (typeof window === "undefined") return;
-    const next = id ? pathForWindow(id) : "/";
+    const next = id ? pathForWindow(id) : "/os";
     if (window.location.pathname !== next) window.history.pushState(null, "", next);
   }, []);
 

@@ -138,6 +138,14 @@
   background: #0b0b0d;
 }
 
+/* Keep the desktop surface clean while preserving scrolling on small screens. */
+html:has(.mac-desktop) {
+  scrollbar-width: none;
+}
+html:has(.mac-desktop)::-webkit-scrollbar {
+  display: none;
+}
+
 /* ============================================================
    Components
    ============================================================ */

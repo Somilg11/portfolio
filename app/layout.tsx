@@ -1,13 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { SoundProvider } from "@/components/sound-provider";
-import { MenuBar } from "@/components/mac/menu-bar";
-import { Dock } from "@/components/mac/dock";
-import { Spotlight } from "@/components/mac/spotlight-host";
-import { WindowProvider } from "@/components/windows/window-manager";
-import { WindowLayer } from "@/components/windows/window-layer";
+import { DesktopShell } from "@/components/mac/desktop-shell";
+import { PageTransitionProvider } from "@/components/transitions/page-transition";
 import { getPosts } from "@/lib/posts";
 import { SITE_URL } from "./robots";
 
@@ -58,6 +53,9 @@ export const metadata: Metadata = {
   category: "technology",
   openGraph: {
     type: "profile",
+    firstName: "Somil",
+    lastName: "Gupta",
+    username: "gsomil",
     url: SITE_URL,
     siteName: "Somil Gupta",
     title: "Somil Gupta — Full-Stack Engineer",
@@ -101,7 +99,7 @@ const personJsonLd = {
   name: "Somil Gupta",
   alternateName: "gsomil",
   url: SITE_URL,
-  image: `${SITE_URL}/myprofileimage.png`,
+  image: `${SITE_URL}/cover-portrait.jpg`,
   jobTitle: "Software Development Engineer",
   description: DESCRIPTION,
   email: "mailto:gsomil93@gmail.com",
@@ -138,6 +136,7 @@ export default async function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://ghchart.rshah.org" />
+        <link rel="describedby" type="text/plain" href="/llms.txt" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -155,22 +154,7 @@ export default async function RootLayout({
           } as React.CSSProperties
         }
       >
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <SoundProvider>
-            <WindowProvider posts={posts}>
-              {/* Desktop surface — flat colour, no image assets */}
-              <div className="mac-desktop" aria-hidden />
-
-              <MenuBar />
-
-              <div className="min-h-[calc(100vh-1.75rem)] pb-20 pt-7">{children}</div>
-
-              <WindowLayer />
-              <Dock />
-              <Spotlight />
-            </WindowProvider>
-          </SoundProvider>
-        </ThemeProvider>
+        <PageTransitionProvider><DesktopShell posts={posts}>{children}</DesktopShell></PageTransitionProvider>
       </body>
     </html>
   );
