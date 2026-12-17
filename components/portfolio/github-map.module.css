@@ -1,0 +1,39 @@
+.activity { margin-top: 58px; min-width: 0; padding: 26px 0; border-top: 1px dashed #282828; border-bottom: 1px dashed #282828; letter-spacing: 0; }
+.heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+.heading h2 { color: #9b9b9b; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-size: 19px; font-weight: 400; font-style: italic; }
+.heading a { color: #9b9b9b; font-size: 12px; }
+.heading a:hover { color: #fff; }
+.total { color: #777; font-size: 12px; margin: 10px 0 24px; }
+.rail { max-width: 100%; overflow-x: auto; padding: 3px 3px 8px; scrollbar-width: thin; scrollbar-color: #333 transparent; }
+.calendar { margin-left: auto; }
+.months { position: relative; height: 25px; color: #929292; font: 11px var(--font-sf-mono), monospace; }
+.months span { position: absolute; }
+.grid { display: grid; grid-template-rows: repeat(7, 17px); grid-auto-columns: 17px; grid-auto-flow: column; gap: 2px; }
+.day, .future { width: 17px; height: 17px; border-radius: 50%; }
+.day { display: grid; place-items: center; padding: 0; border: 0; font: 600 8px Arial, sans-serif; cursor: pointer; transition: transform .15s; }
+.day:hover, .day:focus-visible { transform: scale(1.25); outline: 1px solid #fff; outline-offset: 2px; z-index: 1; }
+.day.launch { background: transparent !important; color: #f8ba65 !important; font-size: 21px; line-height: 17px; }
+.future { border: 1px solid #222; }
+.detail { min-height: 32px; margin-top: 8px; color: #929292; font: 10px/1.6 var(--font-sf-mono), monospace; overflow-wrap: anywhere; }
+.legend { display: flex; align-items: center; justify-content: center; gap: 7px; color: #929292; font: 11px var(--font-sf-mono), monospace; }
+.legend i { height: 8px; width: 8px; border-radius: 50%; }
+.repoLegend { display: inline-flex; align-items: center; gap: 6px; margin-left: 14px; }
+.repoLegend b { color: #f8ba65; font-size: 18px; font-weight: 400; }
+@media (prefers-reduced-motion: reduce) { .day { transition: none; } }
+
+@media (min-width: 1001px) and (min-height: 700px) {
+  .activity { position: relative; margin-top: 0; padding: 7px 0 0; border-bottom: 0; }
+  .heading h2 { font-size: 13px; line-height: 16px; }
+  .heading a { font-size: 10px; }
+  .total { position: absolute; right: 130px; top: 9px; margin: 0; font-size: 9px; }
+  .calendar { width: 100% !important; }
+  .months { height: 17px; margin-top: 3px; font-size: 10px; }
+  .grid { grid-auto-columns: minmax(0, 1fr); grid-template-rows: repeat(7, clamp(10px, 1vw, 13px)); gap: 2px; }
+  .day, .future { width: clamp(10px, 1vw, 13px); height: clamp(10px, 1vw, 13px); justify-self: center; font-size: 7px; }
+  .day.launch { font-size: 15px; line-height: 11px; }
+  .rail { overflow-x: hidden; padding: 0 3px; }
+  .detail { min-height: 0; margin-top: 5px; width: 70%; font-size: 9px; line-height: 13px; }
+  .legend { position: absolute; bottom: 0; right: 0; font-size: 9px; gap: 6px; line-height: 13px; }
+  .repoLegend { margin-left: 8px; }
+  .repoLegend b { font-size: 13px; }
+}

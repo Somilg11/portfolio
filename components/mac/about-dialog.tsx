@@ -9,7 +9,7 @@ import { useSound } from "@/components/sound-provider";
 import { InfoIcon } from "./asset-icons";
 
 const overview: [string, string][] = [
-  ["Model", "Somil Gupta · Full-Stack Engineer"],
+  ["Model", "Somil Gupta · Software Developer"],
   ["Role", "SDE Intern @ Recrivio"],
   ["Focus", "Backends, systems, product UI"],
   ["Location", "India · IST (UTC+5:30)"],

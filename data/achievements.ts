@@ -46,16 +46,16 @@ export const achievementsData: Achievement[] = [
   {
     id: 3,
     title: "Open Source Contributor",
-    subtitle: "Active in the developer community",
-    year: "Active",
+    subtitle: "Harbor CLI, CircuitVerse, Kubescape, Plone and Requestly",
+    year: "2025-2026",
     tone: "blue",
     glyph: "code",
     type: "Contributor",
-    technologies: ["JavaScript", "TypeScript", "React", "Node.js", "Python"],
+    technologies: ["Go", "JavaScript", "TypeScript", "React"],
     description: [
-      "Actively contributing to various open source projects and maintaining personal repositories.",
-      "Building projects like Recipe Finder, rentwheel, codeweb, and many other applications.",
-      "Sharing knowledge and code with the developer community through GitHub contributions.",
+      "Merged fixes in Harbor CLI for replication task lookups, quota forms, and webhook output.",
+      "Fixed simulator precision and Verilog exports in CircuitVerse, plus scan validation and image registry fallback in Kubescape.",
+      "Merged navigation and table-of-contents fixes in Plone Volto, and GraphQL editor indentation in Requestly. Pull request status verified December 17, 2026.",
     ],
   },
   {

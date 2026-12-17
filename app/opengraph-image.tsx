@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Somil Gupta — full-stack engineer";
+export const alt = "Somil Gupta | software developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,7 +17,7 @@ export default function OpengraphImage() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0b0b0d",
+          background: "#000000",
           padding: 64,
         }}
       >
@@ -49,7 +49,7 @@ export default function OpengraphImage() {
               <div key={color} style={{ width: 14, height: 14, borderRadius: 999, background: color }} />
             ))}
             <div style={{ flex: 1, display: "flex", justifyContent: "center", color: "#8e8e93", fontSize: 20 }}>
-              somil — portfolio
+              somil | portfolio
             </div>
           </div>
 
@@ -74,7 +74,7 @@ export default function OpengraphImage() {
               </div>
               <div style={{ display: "flex", flexDirection: "column" }}>
                 <div style={{ color: "#f5f5f7", fontSize: 58, fontWeight: 600, letterSpacing: -2 }}>Somil Gupta</div>
-                <div style={{ color: "#8e8e93", fontSize: 26 }}>@gsomil · full-stack engineer</div>
+                <div style={{ color: "#8e8e93", fontSize: 26 }}>@gsomil · software developer</div>
               </div>
             </div>
 

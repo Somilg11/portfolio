@@ -35,7 +35,7 @@ export default function ProfileCard() {
 
   return (
     <MacWindow
-      title="somil — profile"
+      title="somil | profile"
       className="h-full"
       bodyClassName="p-3.5 sm:p-4"
       delay={0.05}
@@ -71,7 +71,7 @@ export default function ProfileCard() {
           </p>
 
           <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
-            Hey, I&apos;m Somil — a 22 year old engineer shipping production software from India.
+            Hey, I&apos;m Somil, a 22 year old software developer shipping production software from India.
           </p>
 
           <div className="mt-2 flex flex-wrap items-center gap-1.5">

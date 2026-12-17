@@ -20,7 +20,7 @@ export function generateMetadata({ params }: ProjectPageProps): Metadata {
   if (!project) return {};
 
   const url = `/projects/${project.slug}`;
-  const title = `${project.title} — ${project.tagline}`;
+  const title = `${project.title} | ${project.tagline}`;
 
   return {
     title: project.title,

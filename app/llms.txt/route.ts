@@ -1,3 +1,4 @@
+import { contributions } from "@/data/contributions";
 import { experienceData } from "@/data/experience";
 import { projects } from "@/data/projects";
 import { SITE_URL } from "@/app/robots";
@@ -14,7 +15,7 @@ export function GET() {
   const content = [
     "# Somil Gupta",
     "",
-    "> Somil Gupta is a full-stack engineer in India building backend systems, developer tools, and product interfaces.",
+    "> Somil Gupta is a software developer in India building backend systems, developer tools, and product interfaces.",
     "",
     "Technologies include TypeScript, NestJS, Next.js, PostgreSQL, Docker, C++, Rust, and Python.",
     "",
@@ -31,6 +32,9 @@ export function GET() {
     "",
     "## Projects",
     ...projectLinks,
+    "",
+    "## Open source contributions",
+    ...contributions.map((pr) => `- [${pr.project} #${pr.number}](${pr.url}): ${pr.summary} Status: ${pr.status} (verified 2026-12-17).`),
     "",
     "## Contact and profiles",
     "- [Email](mailto:gsomil93@gmail.com): Contact Somil.",

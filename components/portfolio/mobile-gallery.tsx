@@ -1,13 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/data/projects";
 import styles from "./portfolio.module.css";
 
-type GalleryProject = Pick<Project, "slug" | "title" | "cover">;
+type GalleryProject = Pick<Project, "slug" | "title" | "cover"> & { href: string };
 
 export function MobileGallery({ projects }: { projects: GalleryProject[] }) {
   const viewport = useRef<HTMLDivElement>(null);
@@ -88,10 +87,10 @@ export function MobileGallery({ projects }: { projects: GalleryProject[] }) {
         {[0, 1].map((copy) => (
           <div className={styles.mobileGalleryGroup} key={copy} ref={copy === 0 ? group : undefined} aria-hidden={copy === 1 ? true : undefined}>
             {projects.map((project) => (
-              <Link className={styles.projectCard} key={project.slug} href={`/projects/${project.slug}`} aria-label={`View ${project.title}`} tabIndex={copy === 1 ? -1 : undefined}>
+              <a className={styles.projectCard} key={project.slug} href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`} tabIndex={copy === 1 ? -1 : undefined}>
                 <Image src={project.cover} alt="" fill sizes="(max-width: 1000px) 78vw, 330px" />
                 <span className={styles.projectLabel}>{project.title} ↗</span>
-              </Link>
+              </a>
             ))}
           </div>
         ))}

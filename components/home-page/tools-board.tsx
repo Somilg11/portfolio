@@ -9,6 +9,7 @@ import { MacWindow } from "@/components/mac/window";
 import DotField from "@/components/home-page/dot-field";
 import { AppIcon, AssetIcon, type Tone } from "@/components/mac/app-icon";
 import { projects } from "@/data/projects";
+import activity from "@/data/github-activity.json";
 import { useWindows } from "@/components/windows/window-manager";
 import type { WindowId } from "@/components/windows/types";
 
@@ -26,7 +27,7 @@ const rail: RailItem[] = [
 
 const stats = [
   { label: "Projects", value: String(projects.length) },
-  { label: "Commits / yr", value: "779" },
+  { label: "Contributions", value: String(activity.contributions.reduce((sum, day) => sum + day.count, 0)) },
   { label: "Hackathons", value: "6+" },
   { label: "Internships", value: "2" },
 ];

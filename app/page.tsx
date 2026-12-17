@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { projects } from "@/data/projects";
+import { getProjectUrl, projects } from "@/data/projects";
+import { OpenSource } from "@/components/portfolio/open-source";
+import { GithubActivity } from "@/components/portfolio/github-activity";
 import styles from "@/components/portfolio/portfolio.module.css";
 import { TransitionLink } from "@/components/transitions/page-transition";
 import { MobileGallery } from "@/components/portfolio/mobile-gallery";
 
-const featuredSlugs = ["mini-revenant", "lithos", "guts", "unimeds", "mirage"];
+const featuredSlugs = ["hallway", "storm", "mini-revenant", "lithos", "guts", "ledger-api", "quote", "nautilus", "impulse"];
 const featuredProjects = featuredSlugs.flatMap((slug) => {
   const project = projects.find((item) => item.slug === slug);
   return project ? [project] : [];
@@ -22,7 +24,7 @@ export default function IndexPage() {
 
           <div className={styles.introduction}>
             <h1 className={styles.introParagraph}>
-              hello, i&apos;m somil. a full-stack engineer from <span className={styles.india}>india</span>, building software from the inside out.
+              hello, i&apos;m somil. a software developer from <span className={styles.india}>india</span>, building software from the inside out.
             </h1>
             <p className={styles.introParagraph}>
               currently at <Link href="/experience" className={`${styles.inlineTag} ${styles.workTag}`}>recrivio</Link>, building <span className={styles.bright}>verification systems and OCR tools</span>.
@@ -43,13 +45,19 @@ export default function IndexPage() {
             <ul className={styles.textLinks}>
               {featuredProjects.slice(0, 3).map((project) => (
                 <li key={project.slug}>
-                  <Link href={`/projects/${project.slug}`}>{project.title} <span className={styles.description}> / {project.tagline}</span> <span aria-hidden="true">↗</span></Link>
+                  <a href={getProjectUrl(project)} target="_blank" rel="noopener noreferrer">{project.title} <span className={styles.description}> / {project.tagline}</span> <span aria-hidden="true">↗</span></a>
                 </li>
               ))}
             </ul>
           </section>
 
-          <MobileGallery projects={featuredProjects.map(({ slug, title, cover }) => ({ slug, title, cover }))} />
+          <MobileGallery projects={featuredProjects.map((project) => ({ ...project, href: getProjectUrl(project) }))} />
+
+          <OpenSource />
+
+          <div className={styles.activitySection}>
+            <GithubActivity />
+          </div>
 
           <footer className={styles.footer}>
             <p>there&apos;s more to explore <span aria-hidden="true">⤵</span></p>
@@ -68,16 +76,17 @@ export default function IndexPage() {
               {[0, 1].map((copy) => (
                 <div className={styles.galleryGroup} key={copy} aria-hidden={copy === 1 ? true : undefined}>
                   {featuredProjects.map((project) => (
-                    <Link className={styles.projectCard} key={project.slug} href={`/projects/${project.slug}`} aria-label={`View ${project.title}`} tabIndex={copy === 1 ? -1 : undefined}>
+                    <a className={styles.projectCard} key={project.slug} href={getProjectUrl(project)} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`} tabIndex={copy === 1 ? -1 : undefined}>
                       <Image src={project.cover} alt="" fill sizes="(max-width: 1200px) 32vw, 420px" />
                       <span className={styles.projectLabel}>{project.title} ↗</span>
-                    </Link>
+                    </a>
                   ))}
                 </div>
               ))}
             </div>
           </div>
         </aside>
+
       </div>
     </main>
   );

@@ -42,6 +42,52 @@ const shot = (slug: string, file: string) => `/projects/${slug}/${file}`;
 /** Newest first. */
 export const projects: Project[] = [
   {
+    slug: "hallway",
+    title: "hallway",
+    tagline: "A shared 2D workspace with nearby voice, chat, and custom worlds.",
+    summary:
+      "A virtual workspace for small teams and communities. Design a furnished pixel world, invite people with a code, and start conversations by walking nearby. A custom Canvas engine handles movement and collisions while WebRTC carries presence, voice, and ephemeral chat.",
+    highlights: [
+      { title: "Build a place together", body: "Paint floors, place furniture, trace custom floor plans, and save revision-protected worlds in Postgres." },
+      { title: "Conversations with a sense of place", body: "Opt-in audio and nearby text chat travel over WebRTC. Rooms support up to 12 participants with interpolated remote movement." },
+      { title: "A custom real-time engine", body: "Canvas 2D renders layered tile maps, collisions, camera tracking, interactive objects, and customizable pixel characters." },
+    ],
+    stack: ["React", "TypeScript", "Canvas 2D", "WebRTC", "Node.js", "PostgreSQL", "Prisma"],
+    categories: ["product", "systems"],
+    year: 2026,
+    repo: "https://github.com/Somilg11/hallway",
+    cover: shot("hallway", "landing.png"),
+    gallery: [
+      { src: shot("hallway", "landing.png"), caption: "Landing page and workspace preview" },
+      { src: shot("hallway", "dashboard.png"), caption: "Workspace dashboard (demo data)" },
+      { src: shot("hallway", "map-editor.png"), caption: "Visual world editor" },
+      { src: shot("hallway", "studio-room.png"), caption: "Studio room (local demo fixtures)" },
+    ],
+  },
+  {
+    slug: "storm",
+    title: "storm",
+    tagline: "Map dependencies and explore unfamiliar JavaScript and TypeScript repos.",
+    summary:
+      "Paste a public GitHub repository to map imports, find entry points, and trace what depends on a file. Storm reads commit-pinned source without installing or running the repository. Optional AI explanations link back to exact source lines.",
+    highlights: [
+      { title: "Source to dependency map", body: "The TypeScript compiler API parses imports into an interactive React Flow graph, with incoming links and multi-hop impact tracing." },
+      { title: "Answers backed by source", body: "Explanations use bounded public excerpts and validated file-and-line citations. Repeated questions can reuse answers for the same revision." },
+      { title: "Bounded scans", body: "Scans support up to 180 source files and 5 MiB of source. Partial results are marked explicitly, with saved repositories scoped to each account." },
+    ],
+    stack: ["Next.js", "TypeScript", "React Flow", "Supabase", "Clerk"],
+    categories: ["product", "ai"],
+    year: 2026,
+    repo: "https://github.com/Somilg11/storm",
+    live: "https://stormxyz.vercel.app/",
+    cover: shot("storm", "hero-live.png"),
+    gallery: [
+      { src: shot("storm", "hero-live.png"), caption: "Landing page" },
+      { src: shot("storm", "workspace.jpg"), caption: "Dependency map (built-in forecast demo)" },
+      { src: shot("storm", "explain.jpg"), caption: "Source-backed file explanations" },
+    ],
+  },
+  {
     slug: "mini-revenant",
     title: "revenant mini",
     tagline: "Autonomous revenue recovery control plane for payments.",
@@ -163,68 +209,7 @@ export const projects: Project[] = [
     year: 2026,
     repo: "https://github.com/Somilg11/guts",
     live: "https://guts-validator.vercel.app/",
-    cover: shot("guts", "cover.jpg"),
-  },
-  {
-    slug: "unimeds",
-    title: "unimeds",
-    tagline: "Multi-tenant healthcare SaaS for patients, doctors and clinics.",
-    summary:
-      "Book doctors at nearby clinics, keep medical records in one private place, and give clinics a calm way to run bookings, schedules and their team. Four roles: patient, doctor, clinic admin and super admin.",
-    highlights: [
-      {
-        title: "Four roles, one platform",
-        body: "Patients book and share records per visit, doctors get a mobile-first day view, clinic admins run the front desk and team, and a super admin onboards clinics.",
-      },
-      {
-        title: "Scheduling that holds up",
-        body: "Slots are computed in each clinic's timezone, a database constraint prevents double-booking, and booking rules are enforced server-side.",
-      },
-      {
-        title: "Private by construction",
-        body: "The browser never holds the API token, every request is authorised per role and clinic, and medical files stream only after an access check.",
-      },
-    ],
-    stack: ["Next.js", "Express", "PostgreSQL", "Drizzle", "TanStack Query", "Tailwindcss"],
-    categories: ["product"],
-    year: 2026,
-    repo: "https://github.com/Somilg11/unimeds",
-    cover: shot("unimeds", "cover.jpg"),
-    gallery: [
-      { src: shot("unimeds", "cover.jpg"), caption: "Landing page" },
-      { src: shot("unimeds", "clinic-overview.jpg"), caption: "Clinic overview" },
-      { src: shot("unimeds", "doctor-directory.jpg"), caption: "Find a doctor" },
-    ],
-  },
-  {
-    slug: "mirage",
-    title: "mirage",
-    tagline: "Prediction market with a real central limit order book.",
-    summary:
-      "A full-stack paper-trading prediction market. Trade Yes/No shares on real-world events with price-time priority matching, escrowed balances, live order books and price history, with Solana wallet sign-in.",
-    highlights: [
-      {
-        title: "A real order book",
-        body: "One YES/NO book with price-time priority and self-trade prevention. Crossing orders settle by transfer, by minting a YES+NO pair, or by merging one.",
-      },
-      {
-        title: "Escrow everywhere",
-        body: "Buys lock cash and sells lock shares; cancelling refunds immediately. Resolution refunds open orders and pays $1.00 per winning share.",
-      },
-      {
-        title: "Market-grade UI",
-        body: "Depth-shaded ladders, charts built from real trades, a bottom-sheet ticket on mobile and a sticky trade panel on desktop.",
-      },
-    ],
-    stack: ["TypeScript", "Bun", "Express", "React", "PostgreSQL", "Prisma", "Turborepo"],
-    categories: ["product", "backend"],
-    year: 2026,
-    repo: "https://github.com/Somilg11/mirage",
-    cover: shot("mirage", "cover.jpg"),
-    gallery: [
-      { src: shot("mirage", "cover.jpg"), caption: "Markets" },
-      { src: shot("mirage", "market.jpg"), caption: "Market and order book" },
-    ],
+    cover: shot("guts", "hero-live.png"),
   },
   {
     slug: "quote",
@@ -251,39 +236,7 @@ export const projects: Project[] = [
     year: 2026,
     repo: "https://github.com/Somilg11/quote",
     live: "https://quotemini.vercel.app/",
-    cover: shot("quote", "cover.jpg"),
-  },
-  {
-    slug: "nodal",
-    title: "nodal",
-    tagline: "Visual DAG orchestrator for AI and media workflows.",
-    summary:
-      "A drag-and-drop canvas for building automation graphs. Nodes for text, LLM calls, image and video upload, cropping and frame extraction are wired together and executed as a DAG on Trigger.dev background queues.",
-    highlights: [
-      {
-        title: "Topological execution",
-        body: "The orchestrator walks the graph, runs independent branches in parallel and waits on upstream results before each node fires.",
-      },
-      {
-        title: "Media and vision pipelines",
-        body: "Uploads stream to Transloadit; FFmpeg steps crop images or extract video frames, and Gemini analyses the result.",
-      },
-      {
-        title: "Replayable history",
-        body: "Every run is stored in Postgres, and the sidebar restores each node's output for inspection.",
-      },
-    ],
-    stack: ["Next.js", "TypeScript", "React Flow", "Trigger.dev", "PostgreSQL", "Prisma", "Gemini"],
-    categories: ["product", "ai"],
-    year: 2026,
-    repo: "https://github.com/Somilg11/nodal",
-    live: "https://nodal-workflow.vercel.app/",
-    cover: shot("nodal", "cover.jpg"),
-    gallery: [
-      { src: shot("nodal", "cover.jpg"), caption: "Workflow canvas" },
-      { src: shot("nodal", "image-analysis.jpg"), caption: "Image analysis flow" },
-      { src: shot("nodal", "video-analysis.jpg"), caption: "Video analysis flow" },
-    ],
+    cover: shot("quote", "hero-live.png"),
   },
   {
     slug: "ledger-api",
@@ -309,11 +262,11 @@ export const projects: Project[] = [
     categories: ["backend"],
     year: 2026,
     repo: "https://github.com/Somilg11/ledger_api",
-    cover: shot("ledger-api", "cover.jpg"),
+    cover: shot("ledger-api", "dashboard.png"),
     gallery: [
-      { src: shot("ledger-api", "cover.jpg"), caption: "Dashboard" },
-      { src: shot("ledger-api", "idempotent-replay.jpg"), caption: "Idempotent replay" },
-      { src: shot("ledger-api", "ledger.jpg"), caption: "Journal" },
+      { src: shot("ledger-api", "dashboard.png"), caption: "Dashboard" },
+      { src: shot("ledger-api", "replay.png"), caption: "Idempotent replay" },
+      { src: shot("ledger-api", "journal.png"), caption: "Journal" },
     ],
   },
   {
@@ -341,7 +294,12 @@ export const projects: Project[] = [
     year: 2025,
     repo: "https://github.com/Somilg11/nautilus",
     live: "https://nautilusss.vercel.app/",
-    cover: shot("nautilus", "cover.jpg"),
+    cover: shot("nautilus", "landing-live.png"),
+    gallery: [
+      { src: shot("nautilus", "landing-live.png"), caption: "Live landing page" },
+      { src: shot("nautilus", "canvas.png"), caption: "Architecture canvas" },
+      { src: shot("nautilus", "load.png"), caption: "Load playground (scenario-specific results)" },
+    ],
   },
   {
     slug: "impulse",
@@ -368,13 +326,16 @@ export const projects: Project[] = [
     year: 2025,
     repo: "https://github.com/Somilg11/impulse",
     live: "https://impulse-api.vercel.app/",
-    cover: shot("impulse", "cover.jpg"),
+    cover: shot("impulse", "hero-live.png"),
     gallery: [
-      { src: shot("impulse", "cover.jpg"), caption: "Workspace" },
-      { src: shot("impulse", "environments.jpg"), caption: "Environments" },
-      { src: shot("impulse", "runner.jpg"), caption: "Collection runner" },
+      { src: shot("impulse", "hero-live.png"), caption: "Workspace" },
+      { src: shot("impulse", "environments.png"), caption: "Environments" },
+      { src: shot("impulse", "runner.png"), caption: "Collection runner" },
     ],
   },
 ];
 
 export const getProject = (slug: string) => projects.find((project) => project.slug === slug);
+
+/** Prefer the application, then documentation, then its source repository. */
+export const getProjectUrl = (project: Project) => project.live ?? project.docs ?? project.repo;

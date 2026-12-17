@@ -24,22 +24,22 @@ const geistMono = localFont({
 });
 
 const DESCRIPTION =
-  "Somil Gupta — full-stack engineer from India building production backends, distributed systems and product UI with NestJS, Next.js, PostgreSQL and Docker.";
+  "Somil Gupta | software developer from India building production backends, distributed systems and product UI with NestJS, Next.js, PostgreSQL and Docker.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Somil Gupta — Full-Stack Engineer",
-    template: "%s — Somil Gupta",
+    default: "Somil Gupta | Software Developer",
+    template: "%s | Somil Gupta",
   },
   description: DESCRIPTION,
-  applicationName: "somil — portfolio",
+  applicationName: "somil | portfolio",
   authors: [{ name: "Somil Gupta", url: SITE_URL }],
   creator: "Somil Gupta",
   publisher: "Somil Gupta",
   keywords: [
     "Somil Gupta",
-    "full-stack engineer",
+    "software developer",
     "backend engineer",
     "software developer portfolio",
     "NestJS",
@@ -58,13 +58,13 @@ export const metadata: Metadata = {
     username: "gsomil",
     url: SITE_URL,
     siteName: "Somil Gupta",
-    title: "Somil Gupta — Full-Stack Engineer",
+    title: "Somil Gupta | Software Developer",
     description: DESCRIPTION,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Somil Gupta — Full-Stack Engineer",
+    title: "Somil Gupta | Software Developer",
     description: DESCRIPTION,
     creator: "@somil_1101",
   },
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#eceef2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b0d" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
   colorScheme: "light dark",
   width: "device-width",
@@ -100,7 +100,7 @@ const personJsonLd = {
   alternateName: "gsomil",
   url: SITE_URL,
   image: `${SITE_URL}/cover-portrait.jpg`,
-  jobTitle: "Software Development Engineer",
+  jobTitle: "Software Developer",
   description: DESCRIPTION,
   email: "mailto:gsomil93@gmail.com",
   address: { "@type": "PostalAddress", addressCountry: "IN" },

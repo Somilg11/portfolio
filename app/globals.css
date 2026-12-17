@@ -47,7 +47,7 @@
   }
 
   .dark {
-    --background: 240 6% 6%;
+    --background: 0 0% 0%;
     --foreground: 240 20% 96%;
     --card: 240 4% 11%;
     --card-foreground: 240 20% 96%;
@@ -135,7 +135,7 @@
 }
 
 .dark .mac-desktop {
-  background: #0b0b0d;
+  background: #000;
 }
 
 /* Keep the desktop surface clean while preserving scrolling on small screens. */
